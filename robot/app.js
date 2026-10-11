@@ -2,6 +2,8 @@
 const SERVICE = '0000fe40-cc7a-482a-984a-7f2ed5b3e58f';
 const DRIVE = '0000fe43-8e22-4541-9d4c-21edae82ed19';
 const REFRESH_MS = 100;
+// Physical left/right motor groups are opposite to the firmware's channel labels.
+const deviceCommand = command => command === 3 ? 4 : command === 4 ? 3 : command;
 const names = ['정지', '전진', '후진', '좌회전', '우회전'];
 const $ = id => document.getElementById(id);
 const buttons = [...document.querySelectorAll('.direction')];
@@ -37,12 +39,12 @@ function begin(command, owner) {
   lastRefresh = performance.now();
   showMotion(command);
   log(`${names[command]} / 듀티 75%`);
-  transport.send(command);
+  transport.send(deviceCommand(command));
   refresh = setInterval(() => {
     const now = performance.now();
     if (!held || now - lastRefresh > 250 || document.hidden) { stop(); return; }
     lastRefresh = now;
-    transport.send(held.command);
+    transport.send(deviceCommand(held.command));
   }, REFRESH_MS);
 }
 function disconnected() {
