@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>모바일 로봇 · WebBLE</title><link rel="stylesheet" href="styles.css"><script src="transport.js" defer></script><script src="app.js" defer></script></head>
+<body><main>
+<header><p class="eyebrow">MOBILE ROBOT / WEB BLUETOOTH</p><h1>로봇 컨트롤</h1><p>방향 버튼을 누르고 있는 동안 이동합니다.</p></header>
+<section class="card" aria-label="로봇 연결"><div><span id="status-dot" class="dot"></span><strong id="status">연결 안 됨</strong></div><div class="connection-buttons"><button id="connect">로봇 연결</button><button id="disconnect" class="secondary" disabled>연결 해제</button></div><p id="notice" role="status">로봇 펌웨어를 다운로드한 뒤 WBA65 장치에 연결하세요.</p></section>
+<section class="card" aria-label="방향 조종"><div class="controller-heading"><h2>방향 조종</h2><span class="badge">듀티 75%</span></div>
+<div class="dpad"><button class="direction forward" data-command="1" disabled aria-label="전진, 누르는 동안 이동"><span aria-hidden="true">↑</span>전진</button><button class="direction left" data-command="3" disabled aria-label="좌회전, 누르는 동안 제자리 회전"><span aria-hidden="true">↶</span>좌회전</button><div class="center" aria-hidden="true">●</div><button class="direction right" data-command="4" disabled aria-label="우회전, 누르는 동안 제자리 회전"><span aria-hidden="true">↷</span>우회전</button><button class="direction backward" data-command="2" disabled aria-label="후진, 누르는 동안 이동"><span aria-hidden="true">↓</span>후진</button></div>
+<p id="motion" class="motion" role="status">정지 명령</p><p class="muted">손을 떼면 정지 · 방향키 지원 · Space / Esc 정지</p>
+<div class="metrics"><div><strong>100 ms</strong><span>명령 갱신</span></div><div><strong>350 ms</strong><span>수신 중단 시 자동 정지</span></div></div>
+<p class="footnote">좌회전은 왼쪽 후진·오른쪽 전진, 우회전은 그 반대입니다.<br>위 상태는 전송 명령이며 실제 바퀴의 동작 피드백은 아닙니다.</p></section>
+<details class="card"><summary>통신 기록</summary><pre id="log" aria-label="통신 기록"></pre></details><footer>WeAct STM32WBA65 · DRV8833</footer>
+</main></body></html>
